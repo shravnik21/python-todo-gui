@@ -11,6 +11,24 @@ tasks = []
 
 # ---------------- FUNCTIONS ----------------
 
+def search_task():
+    query = search_entry.get().lower()
+    found = False
+
+    for i in range(task_listbox.size()):
+        task = task_listbox.get(i).lower()
+        if query in task:
+            task_listbox.selection_clear(0, tk.END)
+            task_listbox.selection_set(i)
+            task_listbox.activate(i)
+            found = True
+            break
+
+    if not found:
+        messagebox.showinfo("Search Result", "Task not found!")
+
+    search_entry.delete(0, tk.END)
+
 def add_task():
     title = title_entry.get().strip()
     category = category_var.get()
@@ -93,6 +111,25 @@ task_label.grid(row=0, column=0, sticky="w", padx=10, pady=(0,5))
 # Task Name Entry
 title_entry = tk.Entry(form_frame, width=30, font=("Helvetica", 11))
 title_entry.grid(row=1, column=0, padx=10)
+
+
+# -------- Search Section --------
+
+search_label = tk.Label(root, text="Search Task:", font=("Arial", 10, "bold"))
+search_label.pack(pady=(10, 0))
+
+search_entry = tk.Entry(root, width=30)
+search_entry.pack(pady=5)
+
+search_button = tk.Button(
+    root,
+    text="Search",
+    command=search_task,
+    bg="#2196F3",
+    fg="white",
+    width=15
+)
+search_button.pack(pady=5)
 
 # Type of Task Label
 type_label = tk.Label(
